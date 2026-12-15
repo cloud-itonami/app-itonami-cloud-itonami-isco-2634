@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-263-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2634",
+  "ontologySha256": "cb23ad42db32daa10a7d8886b9114c934e5953fb233e62276ac1f150aa8aa75b",
+  "ontologyMetadataSha256": "619e260536d455f8f343fdaa1a34829732329aee5a82142fdbe848bd99cf0c10",
+  "sdkTreeSha256": "c055fe347024ca6bd4732c906075a5443e2cfbbab4503a1b10785b57a8fe5c53",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "47b2014d4885989189d74ebd55859c10dc6cd43b728aef1ab4cb561d2b3002cf"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ff1da20cb7305417483380627828b6b9e84be0561427a392a7795e6ca1c1d473"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8c5fd96c9f815bb5080332acc96972ed2208615b0d8af11288a5c3bfdd01b93d"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateRobotActor.ts",
+      "sha256": "c38e187b232b39aea48a5fe166a1c6059cef2d554a6e4a2fbf143677c751d303"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateGovernanceDecision.ts",
+      "sha256": "69cbedaaef3f6404c3448acfdc55f6d41e334af674304a9ba6166e6ec1d3493b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordConsent.ts",
+      "sha256": "3556ac1ea1fdd2b6b6d65693254b19064270359941807742718d6a473b7677bb"
+    },
+    {
+      "path": "sdk/ontology/actions/startIntakeSession.ts",
+      "sha256": "6fc9490150f55b98d9f76ad36e16700458507de477a940b26aba7c0a4f229774"
+    },
+    {
+      "path": "sdk/ontology/actions/submitIntakeForm.ts",
+      "sha256": "e2b00fc077935f0a1776d0bfeca7551fe4fc97487115b647168e356dba8d5a4b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e118b842cda89c4d31cb5137828c62034e50c6efb13dd1f321f2d69ab01f6317"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c43f770f7ce69a1fe6373e00f7b9334ee70465b934a2be2ceaa0274e39f030c2"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentRecord.ts",
+      "sha256": "37d651e80b56b09264b9904b7d6001016af05659f0089c87161e07080f8ebc7d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "53f00d55e9b2f5729aec08466b987ae5c1a9ac3b6cc24a51294cf07c1f6449ef"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeForm.ts",
+      "sha256": "20f8dcc1c57e8d8e19824c4c5aabbc58492b82ae3ee6932ce29fdc28220053da"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeSession.ts",
+      "sha256": "258593ce4df978202757c101ee740a8226caacf2bf0e21ada7311cf84f5b7c78"
+    },
+    {
+      "path": "sdk/ontology/objects/PsychologyGovernor.ts",
+      "sha256": "16c6d55d6ee373811115276809b26c0827cbbebdefc33181ca80a020f0f0e83e"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotActor.ts",
+      "sha256": "8fee92c25d9cb07768f5cbadc79df5938110113a72239ce601a07949358e03c5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

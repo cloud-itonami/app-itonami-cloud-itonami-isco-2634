@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2634
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.psychologypracticeisco2634.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2634")
+  (:iri-base "https://itonami.cloud/ns/psychology-practice-isco-2634#")
+
+  (class :psychology-practice-isco-2634/IntakeSession
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/sessionId)
+    (:required [:psychology-practice-isco-2634/sessionId :psychology-practice-isco-2634/startedAt :psychology-practice-isco-2634/endedAt :psychology-practice-isco-2634/status :psychology-practice-isco-2634/robotActorId :psychology-practice-isco-2634/consentObtained :psychology-practice-isco-2634/actorId :psychology-practice-isco-2634/decisionId])
+    (:invariant "A session cannot transition to completed unless consentObtained is true and no crisisFlag remains unresolved.")
+    (:meaning "governor"))
+
+  (class :psychology-practice-isco-2634/IntakeForm
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/formId)
+    (:required [:psychology-practice-isco-2634/formId :psychology-practice-isco-2634/submittedAt :psychology-practice-isco-2634/completionPercent :psychology-practice-isco-2634/screeningScore :psychology-practice-isco-2634/crisisFlag :psychology-practice-isco-2634/sessionId])
+    (:invariant "Actions classified as high or safety-critical must produce a GovernanceDecision with humanApproverId set before execution.")
+    (:meaning "actor"))
+
+  (class :psychology-practice-isco-2634/PsychologyGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/governorId)
+    (:required [:psychology-practice-isco-2634/governorId :psychology-practice-isco-2634/policyVersion :psychology-practice-isco-2634/humanSignoffRequired :psychology-practice-isco-2634/lastPolicyUpdate :psychology-practice-isco-2634/active])
+    (:invariant "Once a ConsentRecord is created with obtainedAt set, its consentType and signatureHash fields are immutable; only the revoked flag may chang")
+    (:meaning "store"))
+
+  (class :psychology-practice-isco-2634/ConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/consentId)
+    (:required [:psychology-practice-isco-2634/consentId :psychology-practice-isco-2634/obtainedAt :psychology-practice-isco-2634/consentType :psychology-practice-isco-2634/signatureHash :psychology-practice-isco-2634/revoked :psychology-practice-isco-2634/sessionId])
+    (:invariant "If lastHeartbeat exceeds 60 seconds from current time, the actor must be flagged offline regardless of the online property value.")
+    (:meaning "advisor"))
+
+  (class :psychology-practice-isco-2634/RobotActor
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/actorId)
+    (:required [:psychology-practice-isco-2634/actorId :psychology-practice-isco-2634/actorName :psychology-practice-isco-2634/capabilityLevel :psychology-practice-isco-2634/lastHeartbeat :psychology-practice-isco-2634/online])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The autonomous robotics agent that performs waiting-room check-in and intake-form assistance under governor supervision."))
+
+  (class :psychology-practice-isco-2634/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:psychology-practice-isco-2634/DomainGovernedArtifact])
+    (:primary-key :psychology-practice-isco-2634/decisionId)
+    (:required [:psychology-practice-isco-2634/decisionId :psychology-practice-isco-2634/decidedAt :psychology-practice-isco-2634/outcome :psychology-practice-isco-2634/riskLevel :psychology-practice-isco-2634/humanApproverId :psychology-practice-isco-2634/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit-logged decision record produced by the Psychology Governor when gating an actor-proposed action."))
+
+  (relation :psychology-practice-isco-2634/sessionContainsIntakeForm
+    (:from :psychology-practice-isco-2634/IntakeSession)
+    (:to :psychology-practice-isco-2634/IntakeForm)
+    (:foreign-key :psychology-practice-isco-2634/sessionId))
+
+  (relation :psychology-practice-isco-2634/sessionProducesConsentRecord
+    (:from :psychology-practice-isco-2634/IntakeSession)
+    (:to :psychology-practice-isco-2634/ConsentRecord)
+    (:foreign-key :psychology-practice-isco-2634/sessionId))
+
+  (relation :psychology-practice-isco-2634/robotActorExecutedSession
+    (:from :psychology-practice-isco-2634/RobotActor)
+    (:to :psychology-practice-isco-2634/IntakeSession)
+    (:foreign-key :psychology-practice-isco-2634/actorId))
+
+  (relation :psychology-practice-isco-2634/governorIssuedDecision
+    (:from :psychology-practice-isco-2634/PsychologyGovernor)
+    (:to :psychology-practice-isco-2634/GovernanceDecision)
+    (:foreign-key :psychology-practice-isco-2634/governorId))
+
+  (relation :psychology-practice-isco-2634/decisionGatesSession
+    (:from :psychology-practice-isco-2634/GovernanceDecision)
+    (:to :psychology-practice-isco-2634/IntakeSession)
+    (:foreign-key :psychology-practice-isco-2634/decisionId))
+
+  (action :psychology-practice-isco-2634/start-intake-session
+    (:target :psychology-practice-isco-2634/IntakeSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new intake session for a patient, assigning the robotics actor and setting status to active."))
+
+  (action :psychology-practice-isco-2634/submit-intake-form
+    (:target :psychology-practice-isco-2634/IntakeForm)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and submits the intake form, computing the screening score and flagging crisis indicators."))
+
+  (action :psychology-practice-isco-2634/record-consent
+    (:target :psychology-practice-isco-2634/ConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Captures and stores a patient consent record with cryptographic signature verification."))
+
+  (action :psychology-practice-isco-2634/escalate-governance-decision
+    (:target :psychology-practice-isco-2634/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a safety-critical or high-risk decision to require human sign-off before proceeding."))
+
+  (action :psychology-practice-isco-2634/deactivate-robot-actor
+    (:target :psychology-practice-isco-2634/RobotActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Takes the robotics actor offline, preventing further session initiation or form assistance."))
+
+)
