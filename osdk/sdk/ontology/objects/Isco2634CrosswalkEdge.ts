@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntakeSession } from './IntakeSession.js';
+import type { Isco2634ConceptNode } from './Isco2634ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IntakeForm {
+export namespace Isco2634CrosswalkEdge {
   export type PropertyKeys =
-    | 'completionPercent'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crisisFlag'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'formId'
     | 'governanceStatus'
-    | 'screeningScore'
-    | 'sessionId'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentSession: $SingleLinkAccessor<IntakeSession>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2634ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completionPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace IntakeForm {
     /**
      *   property status: active
      *
-     *   display name: 'CrisisFlag'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crisisFlag: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +76,39 @@ export namespace IntakeForm {
     /**
      *   property status: active
      *
-     *   display name: 'FormId'
-     */
-    readonly formId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningScore'
+     *   display name: 'MappingRelation'
      */
-    readonly screeningScore: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace IntakeForm {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IntakeForm, IntakeForm.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2634CrosswalkEdge, Isco2634CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IntakeForm.Props = keyof IntakeForm.Props,
-  > = $Osdk.Instance<IntakeForm, OPTIONS, K>;
+    K extends keyof Isco2634CrosswalkEdge.Props = keyof Isco2634CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2634CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IntakeForm.Props = keyof IntakeForm.Props,
+    K extends keyof Isco2634CrosswalkEdge.Props = keyof Isco2634CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IntakeForm extends $ObjectTypeDefinition {
+export interface Isco2634CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IntakeForm';
-  primaryKeyApiName: 'formId';
+  apiName: 'Isco2634CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IntakeForm.ObjectSet;
-    props: IntakeForm.Props;
-    linksType: IntakeForm.Links;
-    strictProps: IntakeForm.StrictProps;
-    requiredProps: 'formId';
-    apiName: 'IntakeForm';
-    description: 'The structured intake questionnaire filled during a session, containing demographic and psychological screening data.';
-    displayName: 'Intake Form';
+    objectSet: Isco2634CrosswalkEdge.ObjectSet;
+    props: Isco2634CrosswalkEdge.Props;
+    linksType: Isco2634CrosswalkEdge.Links;
+    strictProps: Isco2634CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2634CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2634 concepts to external registries.';
+    displayName: 'ISCO-2634 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface IntakeForm extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSession: $ObjectMetadata.Link<IntakeSession, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2634ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'formId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      completionPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface IntakeForm extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrisisFlag'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crisisFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +211,39 @@ export interface IntakeForm extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FormId'
-       */
-      formId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningScore'
+       *   display name: 'MappingRelation'
        */
-      screeningScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface IntakeForm extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IntakeForm';
+    rid: 'ri.Isco2634CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'formId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IntakeForm = {
+export const Isco2634CrosswalkEdge = {
   type: 'object',
-  apiName: 'IntakeForm',
+  apiName: 'Isco2634CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'formId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IntakeForm',
+    rid: 'ri.Isco2634CrosswalkEdge',
   },
-} satisfies IntakeForm & { internalDoNotUseMetadata: { rid: string } } as IntakeForm;
+} satisfies Isco2634CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2634CrosswalkEdge;

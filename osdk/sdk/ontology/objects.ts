@@ -1,6 +1,6 @@
-export { ConsentRecord } from './objects/ConsentRecord.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { IntakeForm } from './objects/IntakeForm.js';
-export { IntakeSession } from './objects/IntakeSession.js';
-export { PsychologyGovernor } from './objects/PsychologyGovernor.js';
-export { RobotActor } from './objects/RobotActor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2634ConceptNode } from './objects/Isco2634ConceptNode.js';
+export { Isco2634CrosswalkEdge } from './objects/Isco2634CrosswalkEdge.js';
+export { Isco2634Receipt } from './objects/Isco2634Receipt.js';
+export { Isco2634SchemeEntry } from './objects/Isco2634SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
