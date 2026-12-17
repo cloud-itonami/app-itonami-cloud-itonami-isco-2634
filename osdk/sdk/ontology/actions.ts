@@ -1,5 +1,3 @@
-export { deactivateRobotActor } from './actions/deactivateRobotActor.js';
-export { escalateGovernanceDecision } from './actions/escalateGovernanceDecision.js';
-export { recordConsent } from './actions/recordConsent.js';
-export { startIntakeSession } from './actions/startIntakeSession.js';
-export { submitIntakeForm } from './actions/submitIntakeForm.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

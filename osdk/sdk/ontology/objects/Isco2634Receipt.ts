@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntakeSession } from './IntakeSession.js';
+import type { Isco2634SchemeEntry } from './Isco2634SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConsentRecord {
+export namespace Isco2634Receipt {
   export type PropertyKeys =
-    | 'consentId'
-    | 'consentType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'obtainedAt'
-    | 'revoked'
-    | 'sessionId'
-    | 'signatureHash'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentSession: $SingleLinkAccessor<IntakeSession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2634SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentType'
-     */
-    readonly consentType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ObtainedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly obtainedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Revoked'
+     *   display name: 'ReceiptId'
      */
-    readonly revoked: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignatureHash'
+     *   display name: 'RootCid'
      */
-    readonly signatureHash: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ConsentRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConsentRecord, ConsentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2634Receipt, Isco2634Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
-  > = $Osdk.Instance<ConsentRecord, OPTIONS, K>;
+    K extends keyof Isco2634Receipt.Props = keyof Isco2634Receipt.Props,
+  > = $Osdk.Instance<Isco2634Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
+    K extends keyof Isco2634Receipt.Props = keyof Isco2634Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConsentRecord extends $ObjectTypeDefinition {
+export interface Isco2634Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConsentRecord';
-  primaryKeyApiName: 'consentId';
+  apiName: 'Isco2634Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConsentRecord.ObjectSet;
-    props: ConsentRecord.Props;
-    linksType: ConsentRecord.Links;
-    strictProps: ConsentRecord.StrictProps;
-    requiredProps: 'consentId';
-    apiName: 'ConsentRecord';
-    description: 'A stored record of patient consent obtained during intake, maintained locally by the practice rather than in external SaaS.';
-    displayName: 'Consent Record';
+    objectSet: Isco2634Receipt.ObjectSet;
+    props: Isco2634Receipt.Props;
+    linksType: Isco2634Receipt.Links;
+    strictProps: Isco2634Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2634Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2634.';
+    displayName: 'ISCO-2634 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSession: $ObjectMetadata.Link<IntakeSession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2634SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'consentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentId'
+       *   display name: 'CanonicalTargetId'
        */
-      consentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentType'
-       */
-      consentType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObtainedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      obtainedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Revoked'
+       *   display name: 'ReceiptId'
        */
-      revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureHash'
+       *   display name: 'RootCid'
        */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ConsentRecord';
+    rid: 'ri.Isco2634Receipt';
     status: 'ACTIVE';
-    titleProperty: 'consentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConsentRecord = {
+export const Isco2634Receipt = {
   type: 'object',
-  apiName: 'ConsentRecord',
+  apiName: 'Isco2634Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'consentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConsentRecord',
+    rid: 'ri.Isco2634Receipt',
   },
-} satisfies ConsentRecord & { internalDoNotUseMetadata: { rid: string } } as ConsentRecord;
+} satisfies Isco2634Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2634Receipt;
